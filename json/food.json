@@ -304,5 +304,22 @@
             "<font color='green'>Tiredness ▼</font>",
             "<font color='darkred'>Health ▼▼</font>"
         ]
+    },
+    {
+        "name": "Milk & Cookies",
+        "class": "food",
+        "price": 15,
+        "effects": {
+            "hunger": 10,
+            "happiness": 20,
+            "tiredness": -5,
+            "health": -10
+        },
+        "lines": [
+            "<font color='green'>Hunger ▲</font>",
+            "<font color='green'>Happiness ▲▲</font>",
+            "<font color='green'>Tiredness ▼</font>",
+            "<font color='darkred'>Health ▼▼</font>"
+        ]
     }
 ]
