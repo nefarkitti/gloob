@@ -168,5 +168,77 @@
         "lines": [
             "<font class='extra'>shiver me timbers</font>"
         ]
+    },
+    "candycane": {
+        "name": "Candy Cane",
+        "sell": 10,
+        "effects": {
+            "happiness": 20,
+            "hunger": 5,
+            "health": -5
+        },
+        "lines": [
+            "<font color='green'>Happiness ▲▲</font>",
+            "<font color='green'>Hunger ▲</font>",
+            "<font color='darkred'>Health ▼</font>"
+        ]
+    },
+    "sand": {
+        "name": "Sand",
+        "sell": 1,
+        "effects": {
+            "happiness": -20
+        },
+        "lines": [
+            "<font color='darkred'>Happiness ▼▼</font>"
+        ]
+    },
+    "saintseye": {
+        "name": "Saint's Eye",
+        "sell": 0,
+        "effects": {},
+        "lines": [
+            "<b style='color:black;filter:opacity(50%);font-style:italic;'>You can feel the power of it in your hand. Radiating, pulsating.</b>"
+        ]
+    },
+    "saintsarm": {
+        "name": "Saint's Arm",
+        "sell": 0,
+        "effects": {},
+        "lines": [
+            "<b style='color:black;filter:opacity(50%);font-style:italic;'>You can feel the power of it in your hand. Radiating, pulsating.</b>"
+        ]
+    },
+    "saintsheart": {
+        "name": "Saint's Heart",
+        "sell": 0,
+        "effects": {},
+        "lines": [
+            "<b style='color:black;filter:opacity(50%);font-style:italic;'>You can feel the power of it in your hand. Radiating, pulsating.</b>"
+        ]
+    },
+    "saintsspine": {
+        "name": "Saint's Spine",
+        "sell": 0,
+        "effects": {},
+        "lines": [
+            "<b style='color:black;filter:opacity(50%);font-style:italic;'>You can feel the power of it in your hand. Radiating, pulsating.</b>"
+        ]
+    },
+    "saintsleg": {
+        "name": "Saint's Leg",
+        "sell": 0,
+        "effects": {},
+        "lines": [
+            "<b style='color:black;filter:opacity(50%);font-style:italic;'>You can feel the power of it in your hand. Radiating, pulsating.</b>"
+        ]
+    },
+    "saintstorso": {
+        "name": "Saint's Torso",
+        "sell": 0,
+        "effects": {},
+        "lines": [
+            "<b style='color:black;filter:opacity(50%);font-style:italic;'>You can feel the power of it in your hand. Radiating, pulsating.</b>"
+        ]
     }
 }

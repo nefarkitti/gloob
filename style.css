@@ -166,6 +166,13 @@ p.extra {
     background-color: rgb(236, 0, 208);
 }
 
+.bar {
+    color: white;
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    padding: 1px;
+    box-sizing: border-box;
+}
+
 .left .window {
     margin-bottom: 10px;
 }
@@ -262,12 +269,14 @@ font {
 
 .buybtn {
     cursor: pointer;
-    background: linear-gradient(180deg,#86ff30,#31cf05 86%,#017a09);
+    background: linear-gradient(180deg, #86ff30, #31cf05 86%, #017a09);
     font-weight: 900;
     color: white;
 }
-.buybtn[disabled], .buybtn:disabled {
-    background: linear-gradient(180deg,#fff,#ecebe5 86%,#d8d0c4);
+
+.buybtn[disabled],
+.buybtn:disabled {
+    background: linear-gradient(180deg, #fff, #ecebe5 86%, #d8d0c4);
     font-weight: 100;
     color: black;
     filter: opacity(50%);
@@ -294,6 +303,7 @@ ul {
     from {
         background: rgb(255, 228, 75);
     }
+
     to {
         background: linear-gradient(180deg, #fcfcfe, #f4f3ee);
     }
@@ -304,21 +314,26 @@ ul {
         position: fixed;
         flex-direction: column;
     }
+
     .window {
         width: 90vw !important;
         max-width: unset !important;
     }
+
     #petui {
         display: flex;
         flex-direction: column;
         align-items: center;
         padding-top: 20px;
     }
-    .left, .right {
+
+    .left,
+    .right {
         margin: 0;
         padding: 0;
         max-width: 90vw;
     }
+
     .market-grid {
         width: 100%;
     }

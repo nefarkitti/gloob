@@ -37,14 +37,23 @@ function updateSleepPricing(val) {
     tiredVal = -15 * val
     dirtVal = 2.5 * val
 
-    lst.innerHTML = `
+    if ("saintseye" in data.items) {
+        lst.innerHTML = `
+    <span>Price: <font color='green'>$${getPrice}</font></span>
+<font color='green'>Health +${healthVal}</font>
+<font color='green'>Happiness +${happyVal}</font>
+<font color='green'>Tiredness ${tiredVal}</font>
+<font color='darkred'>Dirt +${dirtVal}</font>
+    `
+    } else {
+        lst.innerHTML = `
     <span>Price: <font color='green'>$${getPrice}</font></span>
 <font color='green'>Health ${convertValueIntoTriangles(healthVal)}</font>
 <font color='green'>Happiness ${convertValueIntoTriangles(happyVal)}</font>
 <font color='green'>Tiredness ${convertValueIntoTriangles(tiredVal)}</font>
 <font color='darkred'>Dirt ${convertValueIntoTriangles(dirtVal)}</font>
-    
     `
+    }
 
 }
 

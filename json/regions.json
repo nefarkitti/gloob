@@ -87,5 +87,42 @@
             "stick": 100
         },
         "drops": [2, 4]
+    },
+    {
+        "name": "North Pole",
+        "cost": {
+            "tiredness": 40,
+            "happiness": 50
+        },
+        "lines": [
+            "Very jolly.",
+            "<font color='green'>Happiness ▲▲▲▲▲</font>",
+            "<font color='darkred'>Tiredness ▲▲▲▲</font>"
+        ],
+        "items": {
+            "candycane": 100
+        },
+        "drops": [2, 4]
+    },
+    {
+        "name": "Desert",
+        "cost": {
+            "tiredness": 0
+        },
+        "lines": [
+            "It's empty. What did you expect?",
+            "<font color='darkred'>Tiredness ▲▲▲</font>"
+        ],
+        "items": {
+            "sand": 1000,
+            "bone": 100,
+            "saintseye":50,
+            "saintsarm":1,
+            "saintsheart":1,
+            "saintsspine":1,
+            "saintsleg":1,
+            "saintstorso":1
+        },
+        "drops": [2, 4]
     }
 ]

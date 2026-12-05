@@ -21,6 +21,8 @@ function getRandomInt(max) {
 
 function addDisease(disease, diseases) {
 
+    if ("saintstorso" in data.items || "saintsheart" in data.items) return;
+
     if (disease == "random") {
         disease = DISEASE_LIST[getRandomInt(DISEASE_LIST.length - 1)]
     }

@@ -154,6 +154,7 @@ function sellItem(item) {
 function addItemToInv(item) {
 
     if (item in data.items) {
+        if (item.startsWith("saints")) return;
         data.items[item] += 1
     } else {
         data.items[item] = 1

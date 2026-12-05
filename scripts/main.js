@@ -24,7 +24,7 @@ let pet
 let debugmult = 0.9 //0.9
 let variant
 let horror = 0
-let tickrate = 1 
+let tickrate = 1
 
 const decay = {
 
@@ -131,6 +131,10 @@ let diseaseMults = {
     "happiness": 1
 }
 
+function capFirst(val) {
+    return String(val).charAt(0).toUpperCase() + String(val).slice(1);
+}
+
 function updatePetDisplay() {
 
     diseaselist.innerHTML = ``
@@ -154,6 +158,22 @@ function updatePetDisplay() {
     tiredness.style.width = `${clamp(pet.tiredness, 0, 100)}%`
     happiness.style.width = `${clamp(pet.happiness, 0, 100)}%`
     race.innerText = variants[pet.variant].name.toUpperCase()
+
+    health.innerHTML = ``
+    hunger.innerHTML = ``
+    thirst.innerHTML = ``
+    dirt.innerHTML = ``
+    tiredness.innerHTML = ``
+    happiness.innerHTML = ``
+
+    if ("saintseye" in data.items) {
+        health.innerText = `${clamp(pet.health, 0, 100).toFixed(1)}%`
+        hunger.innerText = `${clamp(pet.hunger, 0, 100).toFixed(1)}%`
+        thirst.innerText = `${clamp(pet.thirst, 0, 100).toFixed(1)}%`
+        dirt.innerText = `${clamp(pet.dirt, 0, 100).toFixed(1)}%`
+        tiredness.innerText = `${clamp(pet.tiredness, 0, 100).toFixed(1)}%`
+        happiness.innerText = `${clamp(pet.happiness, 0, 100).toFixed(1)}%`
+    }
 
     let t = convertSeconds(pet.age)
     age.innerText = `${t.h}h ${t.m}m ${t.s}s`
@@ -184,9 +204,20 @@ function updatePetDisplay() {
 
         document.getElementById(`care-${carei}`).innerHTML = ``
 
-        care.lines.forEach(line => {
-            document.getElementById(`care-${carei}`).innerHTML += `<span>${line}</span>`
-        });
+        if ("saintseye" in data.items) {
+            Object.keys(care.effects).forEach(effectKey => {
+                let effec = care.effects[effectKey]
+                let additional = ""
+                if (effec >= 0) {
+                    additional = "+"
+                }
+                document.getElementById(`care-${carei}`).innerHTML += `<span>${capFirst(effectKey)} ${additional}${effec}</span>`
+            })
+        } else {
+            care.lines.forEach(line => {
+                document.getElementById(`care-${carei}`).innerHTML += `<span>${line}</span>`
+            });
+        }
 
         carei++
     })
@@ -208,9 +239,20 @@ function updatePetDisplay() {
 
         document.getElementById(`food-${foodi}`).innerHTML = ``
 
-        food.lines.forEach(line => {
-            document.getElementById(`food-${foodi}`).innerHTML += `<span>${line}</span>`
-        });
+        if ("saintseye" in data.items) {
+            Object.keys(food.effects).forEach(effectKey => {
+                let effec = food.effects[effectKey]
+                let additional = ""
+                if (effec >= 0) {
+                    additional = "+"
+                }
+                document.getElementById(`food-${foodi}`).innerHTML += `<span>${capFirst(effectKey)} ${additional}${effec}</span>`
+            })
+        } else {
+            food.lines.forEach(line => {
+                document.getElementById(`food-${foodi}`).innerHTML += `<span>${line}</span>`
+            });
+        }
 
         foodi++
     })
@@ -251,6 +293,16 @@ function updatePetDisplay() {
 
 let ticks = 0
 let clone = "ALIVE"
+function reset_pet_stats() {
+    pet.health = 100
+    pet.hunger = 100
+    pet.thirst = 100
+    pet.dirt = 0
+    pet.tiredness = 0
+    pet.happiness = 100
+    pet.state = "alive"
+    updatePetDisplay()
+}
 function tick() {
 
     //addMessage("hey")
@@ -349,6 +401,10 @@ function tick() {
         tab.innerText = ["Miserable", tab.innerText].join(' ');
     }
 
+    if ("saintsheart" in data.items) {
+        healthProfit = 10
+    }
+
     if (pet.diseases.includes("Cold")) {
         healthProfit -= 1
     }
@@ -437,6 +493,13 @@ function tick() {
 
     }
 
+    if ("saintsarm" in data.items) {
+        data.balance += 20
+    }
+    if ("saintsleg" in data.items) {
+        data.balance += 20
+    }
+
     updatePetDisplay()
 
     let cod = []
@@ -465,7 +528,16 @@ function tick() {
             tick()
         }, 1000 * tickrate);
     } else {
-
+        if ("saintsspine" in data.items) {
+            reset_pet_stats()
+            delete data.items.saintsspine
+            return tick();
+        }
+        if ("saintsheart" in data.items) {
+            reset_pet_stats()
+            delete data.items.saintsheart
+            return tick();
+        }
         statuslist.innerHTML = `<img src="assets/status/DEAD.png">`
         tab.innerText = `Dead ${pet.name}`
         pet.killed = Date.now()
