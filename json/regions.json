@@ -107,7 +107,7 @@
     {
         "name": "Desert",
         "cost": {
-            "tiredness": 0
+            "tiredness": 30
         },
         "lines": [
             "It's empty. What did you expect?",
